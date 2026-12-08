@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: finances
+  name: finances-api
+  namespace: finances
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finances-api
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: finances-api
+    spec:
+      containers:
+      - image: noelvega/finances-api:latest
+        name: finances-api
+        resources: {}
+status: {}
