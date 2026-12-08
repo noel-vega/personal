@@ -1,0 +1,15 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: finances-db
+  namespace: finances
+  labels:
+    app: finances
+spec:
+  instances: 1
+  storage:
+    size: 5Gi
+  bootstrap
+    initdb:
+      database: finances
+      owner: finances
