@@ -9,10 +9,10 @@ import (
 func main() {
 	r := gin.Default()
 
-	r.GET("/ping", func(c *gin.Context) {
+	r.GET("/expenses", func(c *gin.Context) {
 		// Return JSON response
 		c.JSON(http.StatusOK, gin.H{
-			"message": "pong",
+			"message": "list expenses TODO",
 		})
 	})
 
