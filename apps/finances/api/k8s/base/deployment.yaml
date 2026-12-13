@@ -1,10 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    app: finances
   name: finances-api
-  namespace: finances
 spec:
   replicas: 1
   selector:
