@@ -1,13 +1,13 @@
 apiVersion: projectcontour.io/v1
 kind: HTTPProxy
 metadata:
-  name: finances-api-proxy
+  name: finances-api
 spec:
   virtualhost:
     fqdn: finances.local
   routes:
     - services:
-      - name: finances-api-svc
+      - name: finances-api
         port: 80
       conditions:
         - prefix: /api

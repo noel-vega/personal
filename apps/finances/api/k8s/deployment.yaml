@@ -6,15 +6,16 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: finances-api
+      app.kubernetes.io/name: finances-api
   strategy: {}
   template:
     metadata:
       labels:
-        app: finances-api
+        app.kubernetes.io/name: finances-api
+        app.kubernetes.io/component: api
     spec:
       containers:
       - image: noelvega/finances-api:latest
-        name: finances-api
+        name: api
         resources: {}
 status: {}
