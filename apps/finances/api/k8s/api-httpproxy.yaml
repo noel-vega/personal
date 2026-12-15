@@ -3,14 +3,10 @@ kind: HTTPProxy
 metadata:
   name: finances-api
 spec:
-  virtualhost:
-    fqdn: finances.local
   routes:
     - services:
       - name: finances-api
         port: 80
-      conditions:
-        - prefix: /api
       pathRewritePolicy:
         replacePrefix:
         - prefix: /api

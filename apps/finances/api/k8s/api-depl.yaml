@@ -15,7 +15,13 @@ spec:
         app.kubernetes.io/component: api
     spec:
       containers:
-      - image: noelvega/finances-api:latest
+      - image: noelvega/finances-api
         name: api
+        env:
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: finances-api-db
+              key: DATABASE_URL
         resources: {}
 status: {}

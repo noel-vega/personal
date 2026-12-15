@@ -1,0 +1,11 @@
+{
+    "name": "spa-nginx",
+    "projectType": "library",
+    "tags": ["type:docker-base"],
+    "targets": {
+        "docker-build": {
+            "command": "docker build -t noelvega/spa-nginx:{args.tag} {projectRoot}",
+            "options": { "tag": "1" }
+        }
+    }
+}

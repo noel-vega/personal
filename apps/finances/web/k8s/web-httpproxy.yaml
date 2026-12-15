@@ -1,0 +1,11 @@
+apiVersion: projectcontour.io/v1
+kind: HTTPProxy
+metadata:
+  name: finances-web
+spec:
+  routes:
+    - services:
+      - name: finances-web
+        port: 80
+      conditions:
+        - prefix: /

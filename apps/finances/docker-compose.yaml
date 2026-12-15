@@ -1,0 +1,17 @@
+services:
+  db:
+    # postgres://finances:finances@finances-db:5432/finances
+    image: postgres:18
+    environment:
+      POSTGRES_USER: finances
+      POSTGRES_PASSWORD: finances
+      POSTGRES_DB: finances
+    ports: ["5432:5432"]
+    volumes:
+    - finances-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finances -d finances"]
+      interval: 5s
+      retries: 10
+volumes:
+  finances-pgdata:

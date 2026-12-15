@@ -7,6 +7,6 @@ labels:
     app.kubernetes.io/component: database
   includeTemplates: true
 resources:
-- cluster.yaml
+- db-service.yaml
 
 

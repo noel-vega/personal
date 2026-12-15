@@ -16,6 +16,8 @@ node_modules
 *.launch
 .settings/
 *.sublime-workspace
+*.env
+!*.env.example
 
 # IDE - VSCode
 .vscode/*

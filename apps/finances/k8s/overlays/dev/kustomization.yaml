@@ -5,7 +5,26 @@ labels:
 - pairs:
     app.kubernetes.io/part-of: finances
   includeTemplates: true
+
 resources:
 - ../../base
-- ../../../db/k8s
-- ../../../api/k8s
+
+images:
+- name: noelvega/finances-api
+  newTag: dev
+- name: noelvega/finances-api
+  newTag: dev
+
+secretGenerator:
+- name: finances-api-db
+  envs:
+  - db.env
+
+patches:
+- target:
+    kind: Service
+    name: finances-db
+  patch: |-
+    - op: replace
+      path: /spec/externalName
+      value: host.minikube.internal

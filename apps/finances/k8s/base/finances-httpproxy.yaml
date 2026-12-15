@@ -1,0 +1,15 @@
+# finances/k8s/base/httpproxy.yaml (the root)
+apiVersion: projectcontour.io/v1
+kind: HTTPProxy
+metadata:
+  name: finances
+spec:
+  virtualhost:
+    fqdn: finances.local
+  includes:
+    - name: finances-api
+      conditions:
+        - prefix: /api
+    - name: finances-web
+      conditions:
+        - prefix: /

@@ -1,0 +1,16 @@
+{
+    "name": "finances",
+    "projectType": "application",
+    "targets": {
+        "db": {
+            "command": "docker compose up db",
+            "options": {
+                "cwd": "{projectRoot}"
+            },
+            "continuous": true
+        },
+        "dev": {
+            "dependsOn": ["db", { "projects": ["finances-api", "finances-web"], "target": "dev"}]
+        }
+    }
+}

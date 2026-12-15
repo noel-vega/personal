@@ -1,0 +1,22 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finances-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: finances-web
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: finances-web
+        app.kubernetes.io/component: web
+    spec:
+      containers:
+      - image: noelvega/finances-web:latest
+        name: web
+        resources: {}
+status: {}

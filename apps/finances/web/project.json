@@ -1,4 +1,29 @@
 {
   "name": "finances-web",
-  "projectType": "application"
+  "implicitDependencies": ["spa-nginx"],
+  "projectType": "application",
+  "targets": {
+    "dev": {
+      "command": "npm run dev",
+      "options": {"cwd": "{projectRoot}"},
+      "continuous": true
+    },
+    "docker-build": {
+      "command": "docker build -t noelvega/finances-web:{args.tag} {projectRoot}",
+      "options": {
+        "tag": "dev"
+      },
+      "dependsOn": ["^docker-build"]
+    },
+    "docker-push": {
+      "command": "docker push noelvega/finances-web:{args.tag}",
+      "options": {
+        "tag": "dev"
+      },
+      "inputs": ["default"],
+      "dependsOn": [
+        {"target": "docker-build", "params": "forward"}
+      ]
+    }
+  }
 }
