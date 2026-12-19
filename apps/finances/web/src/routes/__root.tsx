@@ -4,6 +4,8 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import '../styles.css'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from '../lib/react-query'
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -12,7 +14,9 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <>
+    <QueryClientProvider client={queryClient}>
       <Outlet />
+      </QueryClientProvider>
       <TanStackDevtools
         config={{
           position: 'bottom-right',
