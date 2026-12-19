@@ -1,0 +1,15 @@
+{
+    "name": "finances-db",
+    "projectType": "library",
+    "targets": {
+        "migrate:up":{
+            "command": "migrate -path {projectRoot}/migrations -database postgres://finances:finances@localhost:5432/finances?sslmode=disable up"
+        },
+        "migrate:down":{
+            "command": "migrate -path {projectRoot}/migrations -database postgres://finances:finances@localhost:5432/finances?sslmode=disable down -all"
+        },
+        "migrate:drop": {
+            "command": "migrate -path {projectRoot}/migrations -database postgres://finances:finances@localhost:5432/finances?sslmode=disable drop -f"
+        }
+    }
+}
