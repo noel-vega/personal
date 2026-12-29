@@ -12,6 +12,9 @@ resources:
 images:
 - name: noelvega/finances-api
   newTag: dev
+- name: noelvega/finances-web
+  newTag: dev
+
 
 secretGenerator:
 - name: finances-api-db
