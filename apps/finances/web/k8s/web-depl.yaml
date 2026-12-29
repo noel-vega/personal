@@ -16,7 +16,8 @@ spec:
         app.kubernetes.io/component: web
     spec:
       containers:
-      - image: noelvega/finances-web:latest
+      - image: noelvega/finances-web
         name: web
+        imagePullPolicy: Always
         resources: {}
 status: {}

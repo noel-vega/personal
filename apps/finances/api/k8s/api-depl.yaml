@@ -17,6 +17,7 @@ spec:
       containers:
       - image: noelvega/finances-api
         name: api
+        imagePullPolicy: Always
         env:
         - name: DATABASE_URL
           valueFrom:
